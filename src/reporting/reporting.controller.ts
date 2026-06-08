@@ -1,6 +1,8 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ReportingService } from './reporting.service';
+import { ApiTags } from '@nestjs/swagger';
 
+@ApiTags('Reporting')
 @Controller('reporting')
 export class ReportingController {
   constructor(private readonly reportingService: ReportingService) {}
