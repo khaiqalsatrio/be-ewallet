@@ -3,9 +3,10 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { WalletService } from './wallet.service';
 import { WalletController } from './wallet.controller';
 import { Wallet } from './entities/wallet.entity';
+import { Ledger } from '../transfer/entities/ledger.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Wallet])],
+  imports: [TypeOrmModule.forFeature([Wallet, Ledger])],
   controllers: [WalletController],
   providers: [WalletService],
   exports: [WalletService],
